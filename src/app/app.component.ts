@@ -1,12 +1,27 @@
+import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [CommonModule],
+  styleUrl: './app.component.css',
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'tree-test';
+  root;
+  tree: any = {
+    a: ['b', 'c'],
+    b: ['d', 'e'],
+    c: ['f', 'g'],
+    e: ['h', 'i'],
+    f: ['j', 'k'],
+  };
+
+  constructor() {
+    this.root = Object.keys(this.tree)[0];
+  }
+
+  getChildren(node: any) {
+    return this.tree[node];
+  }
 }
